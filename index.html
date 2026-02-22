@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neurobiologia Formy / Talerz i Hantle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --dark: #111111;
+  --mid: #1a1a1a;
+  --border: #242424;
+  --red: #CC0000;
+  --red2: #E52222;
+  --white: #FFFFFF;
+  --off: #F0F0F0;
+  --gray: #666;
+  --light: #AAAAAA;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5}
+a{color:inherit;text-decoration:none}
+.topbar{padding:0.75rem 6vw;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray)}
+.topbar-logo{color:var(--white);font-weight:700;letter-spacing:0.08em}
+.topbar-price{background:var(--red);color:var(--white);padding:0.35rem 1rem;font-weight:700;letter-spacing:0.1em}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:5rem 6vw 4rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(204,0,0,0.06) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:0.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:1.75rem}
+.badge::before{content:'';display:block;width:1.5rem;height:2px;background:var(--red)}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,9vw,8.5rem);line-height:0.88;letter-spacing:0.01em;color:var(--white);margin-bottom:0.5rem}
+.hero-title .red{color:var(--red)}
+.hero-title-small{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gray);margin-bottom:2.5rem;margin-top:0.5rem}
+.hero-hook{font-size:1.15rem;color:#BBBBBB;font-weight:300;line-height:1.78;max-width:480px;margin-bottom:2.5rem;border-left:2px solid var(--red);padding-left:1.25rem}
+.hero-hook strong{color:var(--white);font-style:normal;font-weight:600}
+.stats-row{display:flex;gap:2rem;margin-bottom:3rem;flex-wrap:wrap}
+.stat{border-left:2px solid var(--border);padding-left:1rem}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--red);line-height:1}
+.stat-label{font-size:0.72rem;color:var(--gray);font-weight:300;text-transform:uppercase;letter-spacing:0.08em;line-height:1.4}
+.btn-main{display:inline-flex;align-items:center;gap:0.75rem;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:1.2rem 3rem;border:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);transition:background 0.2s,transform 0.15s;position:relative}
+.btn-main:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-sub{margin-top:0.75rem;font-size:0.78rem;color:var(--gray);font-weight:300;text-transform:uppercase;letter-spacing:0.1em}
+.hero-right{display:flex;justify-content:center;align-items:center}
+.symbol-wrap{position:relative;width:min(360px,38vw);aspect-ratio:1}
+.symbol-wrap svg{width:100%;height:100%;filter:drop-shadow(0 0 50px rgba(204,0,0,0.12))}
+@keyframes pulse-ring{0%{transform:scale(0.92);opacity:0.5}50%{transform:scale(1.04);opacity:0.15}100%{transform:scale(0.92);opacity:0.5}}
+.pulse-ring{position:absolute;inset:-8%;border-radius:50%;border:1px solid rgba(204,0,0,0.15);animation:pulse-ring 3s ease-in-out infinite}
+.pulse-ring:nth-child(2){animation-delay:1.5s;inset:-16%}
+.section{padding:6rem 6vw;border-bottom:1px solid var(--border)}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;display:flex;align-items:center;gap:0.75rem}
+.section-label::before{content:'';display:block;width:1.5rem;height:2px;background:var(--red)}
+.section-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5.5vw,4.5rem);line-height:0.95;color:var(--white);margin-bottom:3rem;letter-spacing:0.01em}
+/* LOSS */
+.loss{padding:6rem 6vw;background:var(--dark);border-bottom:1px solid var(--border)}
+.loss-intro{font-size:1.2rem;color:var(--light);font-weight:300;max-width:620px;line-height:1.7;margin-bottom:3.5rem}
+.loss-intro strong{color:var(--white);font-weight:600}
+.loss-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.loss-item{background:var(--dark);padding:2.5rem 2rem;position:relative;overflow:hidden}
+.loss-item::after{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--red)}
+.loss-week{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:0.75rem}
+.loss-item h3{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--red);margin-bottom:0.75rem;letter-spacing:0.03em}
+.loss-item p{font-size:0.95rem;color:#B8B8B8;font-weight:300;line-height:1.75}
+.loss-total{margin-top:3rem;padding:2.5rem;border:1px solid var(--red);position:relative}
+.loss-total::before{content:'SUMA STRAT';position:absolute;top:-0.55rem;left:2rem;background:var(--dark);padding:0 0.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;color:var(--red)}
+.loss-total-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(1.4rem,2.8vw,2.3rem);color:var(--white);line-height:1.25}
+.loss-total-sub{margin-top:1rem;font-size:0.9rem;color:var(--light);font-weight:300;line-height:1.65}
+/* MECHS */
+.mech-list{margin-top:2.5rem}
+.mech{display:grid;grid-template-columns:80px 1fr;gap:2rem;padding:2.5rem 0;border-bottom:1px solid var(--border);align-items:start}
+.mech:last-child{border-bottom:none}
+.mech-num{font-family:'Bebas Neue',sans-serif;font-size:4rem;line-height:0.85;color:var(--red);opacity:0.3}
+.mech h2{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:0.03em;color:var(--white);margin-bottom:0.3rem}
+.mech-sub{font-size:0.72rem;font-weight:300;color:var(--gray);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1.25rem}
+.mech p{font-size:1rem;color:#C8C8C8;font-weight:300;line-height:1.8;max-width:580px;margin-bottom:0.9rem}
+.mech p strong{color:var(--white);font-weight:600}
+.mech-protocol{margin-top:0.9rem;display:inline-flex;align-items:center;gap:0.6rem;font-family:'Barlow Condensed',sans-serif;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);border:1px solid rgba(204,0,0,0.35);padding:0.5rem 1.1rem;background:rgba(204,0,0,0.04)}
+.mech-protocol::before{content:'';display:block;width:1.2rem;height:1px;background:var(--red)}
+.callout{background:var(--mid);border-left:3px solid var(--red);padding:1.6rem 1.75rem;margin:1.75rem 0}
+.callout-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.6rem}
+.callout-h::after{content:'';display:block;height:1px;width:2rem;background:var(--red);opacity:0.5}
+.callout p{font-size:0.96rem;color:var(--light);font-weight:300;line-height:1.78}
+.callout p strong{color:var(--white);font-weight:600}
+/* INSIDE */
+.inside{padding:6rem 6vw;border-bottom:1px solid var(--border);background:var(--dark)}
+.inside-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);margin-top:3rem}
+.inside-card{background:var(--dark);padding:2rem 1.75rem;transition:background 0.2s}
+.inside-card:hover{background:#1c1c1c}
+.inside-num{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--red);line-height:1;margin-bottom:0.75rem}
+.inside-card h3{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--white);margin-bottom:0.4rem}
+.inside-card p{font-size:0.83rem;color:var(--gray);font-weight:300;line-height:1.6}
+/* FOR WHO */
+.checks{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0.65rem;margin-top:2rem}
+.checks li{display:flex;gap:0.85rem;align-items:flex-start;font-size:0.93rem;color:var(--light);font-weight:300;line-height:1.55}
+.checks li::before{content:'→';color:var(--red);font-weight:700;flex-shrink:0;margin-top:0.1rem}
+.not-for{margin-top:3rem;padding:2rem;border:1px solid var(--border)}
+.not-for h3{font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-bottom:0.75rem}
+.not-for p{font-size:0.88rem;color:var(--gray);font-weight:300;line-height:1.65}
+/* CTA */
+.final{padding:8rem 6vw;text-align:center;position:relative;overflow:hidden}
+.final::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(204,0,0,0.06) 0%,transparent 65%);pointer-events:none}
+.final .section-h{max-width:700px;margin:0 auto 1.25rem}
+.final-sub{font-size:1.1rem;color:var(--light);font-weight:300;max-width:500px;margin:0 auto 3rem;line-height:1.7}
+.price-wrap{display:inline-flex;align-items:baseline;gap:0.4rem;margin-bottom:2.5rem}
+.price-int{font-family:'Bebas Neue',sans-serif;font-size:6rem;color:var(--white);line-height:1}
+.price-curr{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--red)}
+.final-meta{margin-top:1.25rem;font-size:0.75rem;color:var(--gray);text-transform:uppercase;letter-spacing:0.12em;font-weight:300}
+footer{padding:1.75rem 6vw;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.75rem;color:var(--gray);font-weight:300}
+footer strong{color:var(--white)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-left > *{animation:fadeUp 0.7s ease both}
+.badge{animation-delay:0.1s}.hero-title{animation-delay:0.22s}.hero-title-small{animation-delay:0.3s}.hero-hook{animation-delay:0.38s}.stats-row{animation-delay:0.46s}.hero-cta{animation-delay:0.54s}
+.hero-right{animation:fadeUp 0.9s 0.3s ease both}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:3rem;padding:4rem 5vw 3rem}
+  .hero-right{display:none}
+  .loss-grid{grid-template-columns:1fr}
+  .mech{grid-template-columns:1fr;gap:0.5rem}
+  .mech-num{font-size:2.5rem}
+  .price-int{font-size:4.5rem}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <span class="topbar-logo">Talerz i Hantle</span>
+  <span>talerzihantle.com</span>
+  <a href="#cta" class="topbar-price">49 ZŁ →</a>
+</nav>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="badge">Materiał edukacyjny / Talerz i Hantle</p>
+    <h1 class="hero-title">NEURO<br><span class="red">BIOLOGIA</span><br>FORMY</h1>
+    <p class="hero-title-small">Trzy mechanizmy. Trzy protokoły. Jeden PDF.</p>
+    <p class="hero-hook">
+      Trenujesz. Jesz w miarę porządnie. Efekty nie przychodzą.<br><br>
+      <strong>Powód nie jest w diecie ani w planie. Twój mózg i hormony działają przeciwko Tobie przez 5 z 7 dni tygodnia / i nie wiesz skąd to pochodzi.</strong>
+    </p>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">30%</div>
+        <div class="stat-label">Niższy testosteron<br>po jednej imprezie</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">14H</div>
+        <div class="stat-label">Gorsze decyzje<br>po słabej nocy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5×</div>
+        <div class="stat-label">Skok dopaminy<br>po alkoholu</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="https://cart.easy.tools/checkout/talerzihantle/neurobiologia-formy" class="btn-main">Kupuję za 49 zł →</a>
+      <p class="btn-sub">Dostęp natychmiastowy &bull; Brak subskrypcji</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="symbol-wrap">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <defs>
+          <linearGradient id="rc" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#CC0000" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#CC0000" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#CC0000" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <!-- outer ring -->
+        <circle cx="200" cy="200" r="182" stroke="#222" stroke-width="1"/>
+        <circle cx="200" cy="200" r="182" stroke="url(#rc)" stroke-width="1.5" stroke-dasharray="10 7"/>
+        <!-- BRAIN left hemisphere -->
+        <path d="M195,105 C160,100 125,115 110,140 C95,165 100,192 115,208 C128,222 148,228 165,228 L195,228 Z"
+              stroke="#CC0000" stroke-width="1.8" fill="rgba(204,0,0,0.05)"/>
+        <!-- BRAIN right hemisphere -->
+        <path d="M205,105 C240,100 275,115 290,140 C305,165 300,192 285,208 C272,222 252,228 235,228 L205,228 Z"
+              stroke="#CC0000" stroke-width="1.8" fill="rgba(204,0,0,0.05)"/>
+        <!-- center divide -->
+        <line x1="200" y1="105" x2="200" y2="228" stroke="#CC0000" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+        <!-- brain stem -->
+        <path d="M185,228 C185,245 188,255 200,258 C212,255 215,245 215,228" stroke="#CC0000" stroke-width="1.5" fill="rgba(204,0,0,0.04)"/>
+        <!-- brain folds left -->
+        <path d="M148,130 C132,142 128,158 138,168" stroke="#CC0000" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+        <path d="M125,172 C118,185 122,198 134,204" stroke="#CC0000" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+        <path d="M168,115 C155,128 153,142 162,150" stroke="#CC0000" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+        <!-- brain folds right -->
+        <path d="M252,130 C268,142 272,158 262,168" stroke="#CC0000" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+        <path d="M275,172 C282,185 278,198 266,204" stroke="#CC0000" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+        <path d="M232,115 C245,128 247,142 238,150" stroke="#CC0000" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+        <!-- MUSCLE / ARM (bicep curl, below brain) -->
+        <!-- upper arm -->
+        <path d="M155,285 C140,272 135,255 145,240 C155,225 175,222 195,230"
+              stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <!-- forearm -->
+        <path d="M195,230 C215,222 235,228 242,248 C248,265 240,280 225,285"
+              stroke="white" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+        <!-- bicep peak -->
+        <path d="M152,262 C148,245 162,238 172,248"
+              stroke="white" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <!-- neural link brain to muscle -->
+        <line x1="200" y1="258" x2="200" y2="272" stroke="#CC0000" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+        <circle cx="200" cy="272" r="2.5" fill="#CC0000" opacity="0.7"/>
+        <!-- decorative circuit lines -->
+        <line x1="18" y1="200" x2="70" y2="200" stroke="#242424" stroke-width="1"/>
+        <line x1="70" y1="200" x2="70" y2="240" stroke="#242424" stroke-width="1"/>
+        <circle cx="70" cy="240" r="2" fill="#CC0000" opacity="0.4"/>
+        <line x1="382" y1="200" x2="330" y2="200" stroke="#242424" stroke-width="1"/>
+        <line x1="330" y1="200" x2="330" y2="160" stroke="#242424" stroke-width="1"/>
+        <circle cx="330" cy="160" r="2" fill="#CC0000" opacity="0.4"/>
+        <!-- labels -->
+        <text x="108" y="98" font-family="'Barlow Condensed', sans-serif" font-size="11" font-weight="700"
+              fill="#CC0000" opacity="0.55" letter-spacing="3">DOPAMINA</text>
+        <text x="237" y="98" font-family="'Barlow Condensed', sans-serif" font-size="11" font-weight="700"
+              fill="#CC0000" opacity="0.55" letter-spacing="3">KORTYZOL</text>
+        <text x="135" y="360" font-family="'Barlow Condensed', sans-serif" font-size="11" font-weight="700"
+              fill="white" opacity="0.3" letter-spacing="3">TESTOSTERON</text>
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- LOSS AVERSION -->
+<section class="loss">
+  <p class="section-label">Co tracisz każdy tydzień</p>
+  <h2 class="section-h">BEZ TEGO MATERIAŁU<br>WYGLĄDA TO TAK</h2>
+  <p class="loss-intro">
+    Nie chodzi o brakujący plan treningowy. Chodzi o to że <strong>Twoja biologia jest rozjechana przez większość tygodnia</strong> / i wszystko co robisz daje połowę możliwych efektów.
+  </p>
+  <div class="loss-grid">
+    <div class="loss-item">
+      <p class="loss-week">Poniedziałek</p>
+      <h3>Trening na deficycie</h3>
+      <p>Testosteron niski o 20-30% po weekendzie. Sygnał anaboliczny zbyt słaby. Trenujesz, ale mięśni nie budujesz efektywnie. Każdy taki poniedziałkowy trening to zmarnowany wysiłek.</p>
+    </div>
+    <div class="loss-item">
+      <p class="loss-week">Wtorek / środa</p>
+      <h3>Gorsze decyzje w pętli</h3>
+      <p>Kortyzol po słabej nocy trzyma się przez 14 godzin. Kora przedczołowa dostaje mniej krwi. Automatycznie wybierasz gorsze jedzenie, odkładasz trening. I myślisz że to "słaba wola".</p>
+    </div>
+    <div class="loss-item">
+      <p class="loss-week">Czwartek / piątek</p>
+      <h3>Reset dopaminy trwa 5 dni</h3>
+      <p>Skok dopaminy po alkoholu jest 5-10x wyższy niż przy naturalnych nagrodach. Przez 3-5 dni trening nie daje tej samej satysfakcji. Motywacja spada. Nie wiesz czemu.</p>
+    </div>
+    <div class="loss-item">
+      <p class="loss-week">Weekend</p>
+      <h3>Pętla się powtarza</h3>
+      <p>Wchodzisz w weekend bez naprawionej neurochemii z poprzedniego tygodnia. Organizm traktuje ten stan jako normę. Miesiącami. I pytasz czemu efekty nie przychodzą.</p>
+    </div>
+  </div>
+  <div class="loss-total">
+    <p class="loss-total-text">
+      To nie jest kwestia brakującego planu.<br>
+      To kwestia neurochemii która działa przeciwko Tobie<br>
+      przez 5 z 7 dni tygodnia.
+    </p>
+    <p class="loss-total-sub">Każdy miesiąc bez zrozumienia tych mechanizmów to kolejny miesiąc wyników poniżej Twoich możliwości. Materiał który to naprawia kosztuje 49 zł.</p>
+  </div>
+</section>
+<!-- MECHANISMS -->
+<section class="section">
+  <p class="section-label">Co dostajesz</p>
+  <h2 class="section-h">TRZY MECHANIZMY.<br>TRZY PROTOKOŁY.</h2>
+  <div class="mech-list">
+    <div class="mech">
+      <div class="mech-num">01</div>
+      <div>
+        <h2>DOPAMINA</h2>
+        <p class="mech-sub">Układ nagrody / motywacja / wieczorne sabotowanie</p>
+        <p>Dopamina nie jest hormonem przyjemności. To hormon <strong>antycypacji</strong>. Wydziela się zanim dostaniesz nagrodę. Mózg uczy się przewidywać co daje szybki skok / i zaczyna popychać Cię w tamtym kierunku zanim zdążysz pomyśleć.</p>
+        <p>Po imprezie mózg jest w stanie niedoboru przez 3-5 dni. Stąd poniedziałkowy brak energii i scrollowanie wieczorami. Nie łączysz tego z weekendem bo nie wiesz że tak działa dopamina.</p>
+        <div class="callout">
+          <p class="callout-h">Efekt którego się nie spodziewasz</p>
+          <p>Scrollowanie 30 minut przed snem podnosi próg nagrody. Następnego dnia trening <strong>dosłownie nie daje tej samej satysfakcji</strong>. Układ nagrody jest przestymulowany przez telefon / nie przez alkohol.</p>
+        </div>
+        <span class="mech-protocol">+ Protokół: Reset dopaminy w 14 dni</span>
+      </div>
+    </div>
+    <div class="mech">
+      <div class="mech-num">02</div>
+      <div>
+        <h2>KORTYZOL</h2>
+        <p class="mech-sub">Stres / siła woli / cortisol awakening response</p>
+        <p>Kortyzol po słabej nocy pozostaje podwyższony przez <strong>12-14 godzin</strong>. Przez ten czas kora przedczołowa działa na niższych obrotach. Gorsze decyzje żywieniowe, mniejsza motywacja, wyższy próg bólu przy wysiłku.</p>
+        <p>Alkohol blokuje fazę REM. Możesz przespać 8 godzin po imprezie i wstać bez regeneracji. Stąd poniedziałkowy zombie tryb / kortyzol nie skoczył rano jak powinien, a potem jest za wysoki przez resztę dnia.</p>
+        <div class="callout">
+          <p class="callout-h">Kawa zaraz po wstaniu blokuje Twoje naturalne przebudzenie</p>
+          <p>Receptor adenozynowy potrzebuje 60-90 minut na reset. Kawa rano <strong>blokuje cortisol awakening response</strong> który miał Cię obudzić. Dlatego bez kawy nie możesz funkcjonować / uzależniłeś się od zewnętrznego bodźca.</p>
+        </div>
+        <span class="mech-protocol">+ Protokół: Regulacja kortyzolu / wdrożenie od jutra</span>
+      </div>
+    </div>
+    <div class="mech">
+      <div class="mech-num">03</div>
+      <div>
+        <h2>TESTOSTERON</h2>
+        <p class="mech-sub">Skład ciała / energia / regeneracja po wysiłku</p>
+        <p>Jednorazowa duża dawka alkoholu obniża testosteron o <strong>20-30% przez 48-96 godzin</strong>. Alkohol podnosi estradiol i bezpośrednio hamuje syntezę przez inhibicję enzymu 17-beta-HSD.</p>
+        <p>U mężczyzn regularnie imprezujących baseline testosteronu jest <strong>średnio o 15% niższy</strong> niż u nieimprezujących w tym samym wieku. To różnica między "OK" a "dobrze" we wszystkim / sylwetce, energii, nastroju.</p>
+        <div class="callout">
+          <p class="callout-h">Cynk 30mg + B1 100mg / to nie jest marketing suplementów</p>
+          <p>Alkohol blokuje wchłanianie cynku i przyspiesza wydalanie. B1 przyspiesza metabolizm aldehydu octowego / metabolitu który powoduje kaca. <strong>Ten protokół skraca czas odbudowy testosteronu z 4 dni do 2.</strong></p>
+        </div>
+        <span class="mech-protocol">+ Protokół: Ochrona testosteronu po weekendzie</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- INSIDE -->
+<section class="inside">
+  <p class="section-label">Struktura materiału</p>
+  <h2 class="section-h">CO JEST W ŚRODKU</h2>
+  <div class="inside-grid">
+    <div class="inside-card">
+      <div class="inside-num">01</div>
+      <h3>Mechanizm dopaminy</h3>
+      <p>Antycypacja, układ nagrody, efekt scrollowania na próg satysfakcji. Protokół resetu w 14 dni.</p>
+    </div>
+    <div class="inside-card">
+      <div class="inside-num">02</div>
+      <h3>Mechanizm kortyzolu</h3>
+      <p>CAR, pętla złej nocy, kawa po 90 minutach, magnez 400mg. Wdrożenie natychmiastowe.</p>
+    </div>
+    <div class="inside-card">
+      <div class="inside-num">03</div>
+      <h3>Mechanizm testosteronu</h3>
+      <p>17-beta-HSD, cynk, B1, 15% niższy baseline. Protokół ochrony po imprezie.</p>
+    </div>
+    <div class="inside-card">
+      <div class="inside-num">04</div>
+      <h3>Trzy naraz</h3>
+      <p>Co się dzieje gdy wszystkie trzy systemy są rozjechane jednocześnie / i dlaczego to pętla.</p>
+    </div>
+  </div>
+</section>
+<!-- FOR WHO -->
+<section class="section">
+  <p class="section-label">Dla kogo</p>
+  <h2 class="section-h">TO JEST DLA CIEBIE JEŚLI</h2>
+  <ul class="checks">
+    <li>Trenujesz regularnie ale efekty są poniżej tego co powinieneś mieć</li>
+    <li>Weekendy rozkładają Ci tydzień energetycznie i sylwetkowo</li>
+    <li>Wieczorami mózg sabotuje plany które robiłeś rano</li>
+    <li>Chcesz rozumieć mechanizmy, nie tylko dostawać gotowe plany</li>
+    <li>Pracujesz umysłowo i wiesz że forma wpływa na produktywność</li>
+    <li>Nie zamierzasz rezygnować z życia żeby wyglądać lepiej</li>
+  </ul>
+  <div class="not-for">
+    <h3>To nie jest dla Ciebie jeśli</h3>
+    <p>Szukasz kolejnego planu treningowego albo gotowej diety. Ten materiał tłumaczy dlaczego mózg sabotuje plany / nie jak plan ma wyglądać. Jeśli chcesz system dopasowany do Twojej konkretnej sytuacji, jest do tego inne rozwiązanie opisane na końcu materiału.</p>
+  </div>
+</section>
+<!-- FINAL CTA -->
+<section class="final" id="cta">
+  <p class="section-label">Dostęp natychmiastowy</p>
+  <h2 class="section-h">KAŻDY TYDZIEŃ BEZ TEGO<br>TO TYDZIEŃ W TEJ SAMEJ PĘTLI.</h2>
+  <p class="final-sub">Materiał w Notion. Dostęp od razu po zakupie. Trzy mechanizmy, trzy protokoły, jedno wytłumaczenie dlaczego to co robisz nie działa tak jak powinno.</p>
+  <div class="price-wrap">
+    <span class="price-int">49</span>
+    <span class="price-curr">ZŁ</span>
+  </div>
+  <br>
+  <a href="https://cart.easy.tools/checkout/talerzihantle/neurobiologia-formy" class="btn-main" style="font-size:1.05rem;padding:1.35rem 4rem">Kupuję teraz →</a>
+  <p class="final-meta">Jednorazowo &bull; Bez subskrypcji &bull; Dostęp bezterminowy</p>
+</section>
+<footer>
+  <div><strong>Talerz i Hantle</strong> / talerzihantle.com</div>
+  <div>Materiał do użytku osobistego.</div>
+</footer>
+</body>
+</html>
